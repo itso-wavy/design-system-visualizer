@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shadcn/ui Design System Visualizer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 좌측 패널: 변수 입력 폼 -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <h1 class="title">Design System Tool</h1>
+
+        <!-- Brand Color 입력 -->
+        <section class="brand-section">
+          <h2>Brand Color Settings</h2>
+          <div class="input-group">
+            <label for="brandColor">Primary Brand Color</label>
+            <div class="color-input-wrapper">
+              <input
+                type="text"
+                id="brandColor"
+                class="color-text-input"
+                placeholder="#3B82F6 or oklch(0.69 0.12 230)"
+                value="#3b82f6"
+              >
+              <input type="color" id="brandColorPicker" class="color-picker" value="#3b82f6">
+            </div>
+          </div>
+          <button id="generateBtn" class="btn-primary">Generate Palette</button>
+        </section>
+
+        <!-- Advanced Customization -->
+        <section class="advanced-section">
+          <details class="accordion">
+            <summary class="accordion-header">
+              <h2>Advanced Customization</h2>
+              <span class="accordion-icon">▼</span>
+            </summary>
+
+            <div class="accordion-content">
+              <!-- Foundation Layer -->
+              <div class="variable-group">
+                <h3>Foundation</h3>
+                <div class="variable-list" id="foundationVars"></div>
+              </div>
+
+              <!-- Container Layer -->
+              <div class="variable-group">
+                <h3>Container</h3>
+                <div class="variable-list" id="containerVars"></div>
+              </div>
+
+              <!-- Interactive Layer -->
+              <div class="variable-group">
+                <h3>Interactive</h3>
+                <div class="variable-list" id="interactiveVars"></div>
+              </div>
+
+              <!-- Form Layer -->
+              <div class="variable-group">
+                <h3>Form</h3>
+                <div class="variable-list" id="formVars"></div>
+              </div>
+
+              <!-- Supporting Layer -->
+              <div class="variable-group">
+                <h3>Supporting</h3>
+                <div class="variable-list" id="supportingVars"></div>
+              </div>
+
+              <!-- Sidebar Layer -->
+              <div class="variable-group">
+                <h3>Sidebar</h3>
+                <div class="variable-list" id="sidebarVars"></div>
+              </div>
+
+              <!-- Chart Layer -->
+              <div class="variable-group">
+                <h3>Chart</h3>
+                <div class="variable-list" id="chartVars"></div>
+              </div>
+
+              <!-- Radius -->
+              <div class="variable-group">
+                <h3>Border Radius</h3>
+                <div class="input-group">
+                  <label for="radius">--radius</label>
+                  <input
+                    type="text"
+                    id="radius"
+                    data-var="radius"
+                    class="text-input"
+                    value="0.875rem"
+                  >
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Export 버튼 -->
+        <div class="export-section">
+          <button id="resetBtn" class="btn-secondary">Reset to Default</button>
+          <button id="exportBtn" class="btn-primary">Export CSS</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 우측 패널: 컴포넌트 프리뷰 -->
+    <main class="preview-panel">
+      <div class="preview-content" id="previewContent">
+        <!-- 컴포넌트들이 JavaScript로 동적 생성됩니다 -->
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript 파일들 -->
+  <script src="js/color-utils.js"></script>
+  <script src="js/palette-generator.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
